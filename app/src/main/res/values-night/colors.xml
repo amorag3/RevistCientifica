@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="es_tema_claro">false</bool>
+
+    <color name="uteq_primary">#2E8B57</color>
+    <color name="uteq_accent_gold">#E0BA1B</color>
+    <color name="uteq_bg_main">#121714</color>
+</resources>
