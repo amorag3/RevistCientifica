@@ -2,7 +2,23 @@
 <resources>
     <bool name="es_tema_claro">false</bool>
 
+    <!-- Brand Colors UTEQ (Modo Oscuro) -->
     <color name="uteq_primary">#2E8B57</color>
-    <color name="uteq_accent_gold">#E0BA1B</color>
-    <color name="uteq_bg_main">#121714</color>
+    <color name="uteq_primary_dark">#1B5E37</color>
+    <color name="uteq_primary_light">#1E2E24</color>
+    <color name="uteq_accent_gold">#E5B52B</color>
+    <color name="uteq_accent_yellow">#FACC15</color>
+
+    <!-- Surface & Background (Modo Oscuro) -->
+    <color name="uteq_bg_main">#101512</color>
+    <color name="uteq_card_bg">#1A231E</color>
+    <color name="uteq_card_stroke">#2A3830</color>
+    <color name="uteq_pill_bg">#223028</color>
+    <color name="uteq_pill_stroke">#31453A</color>
+
+    <!-- Typography (Modo Oscuro) -->
+    <color name="uteq_text_title">#F0F5F2</color>
+    <color name="uteq_text_subtitle">#58B97F</color>
+    <color name="uteq_text_body">#C4D1C8</color>
+    <color name="uteq_text_muted">#8FA195</color>
 </resources>

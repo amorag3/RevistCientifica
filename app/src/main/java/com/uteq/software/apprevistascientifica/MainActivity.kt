@@ -1,10 +1,13 @@
 package com.uteq.software.apprevistascientifica
 
 import android.os.Bundle
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.uteq.software.apprevistascientifica.adapters.RevistaAdapter
@@ -16,13 +19,40 @@ class MainActivity : AppCompatActivity() {
     private val adaptador = RevistaAdapter(datos)
 
     override fun onCreate(b: Bundle?) {
+        val prefs = getSharedPreferences("ajustes_tema", MODE_PRIVATE)
+        val esModoOscuro = prefs.getBoolean("modo_oscuro", false)
+        val modoDeseado = if (esModoOscuro) {
+            AppCompatDelegate.MODE_NIGHT_YES
+        } else {
+            AppCompatDelegate.MODE_NIGHT_NO
+        }
+
+        if (AppCompatDelegate.getDefaultNightMode() != modoDeseado) {
+            AppCompatDelegate.setDefaultNightMode(modoDeseado)
+        }
+
         super.onCreate(b)
         setContentView(R.layout.activity_main)
+
+        // Hace que la hora, Wi-Fi y batería sean blancos en modo oscuro y negros en modo claro
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !esModoOscuro
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.raiz)) { v, w ->
             val i = w.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(i.left, i.top, i.right, i.bottom)
             w
+        }
+
+        val btnTema = findViewById<ImageButton>(R.id.btnTema)
+        btnTema.setImageResource(if (esModoOscuro) R.drawable.sol else R.drawable.luna)
+
+        btnTema.setOnClickListener {
+            val activarOscuro = !esModoOscuro
+            prefs.edit().putBoolean("modo_oscuro", activarOscuro).apply()
+            AppCompatDelegate.setDefaultNightMode(
+                if (activarOscuro) AppCompatDelegate.MODE_NIGHT_YES
+                else AppCompatDelegate.MODE_NIGHT_NO
+            )
         }
 
         val recyclerView = findViewById<RecyclerView>(R.id.lista)
